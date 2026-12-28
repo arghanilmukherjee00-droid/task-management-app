@@ -7,5 +7,10 @@ class Settings(BaseSettings):
     ALGORITHM: str
     EXP_TIME: int 
     APP_PASSWORD: str
+    SUPABASE_DB_HOST: str
+    SUPABASE_DB_PORT: int 
+    SUPABASE_DB_NAME: str
+    SUPABASE_DB_USER: str
+    SUPABASE_DB_PASSWORD: str 
 
 settings = Settings()
