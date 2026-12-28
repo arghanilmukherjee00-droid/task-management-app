@@ -18,13 +18,15 @@ def verify_password(plain_password, hashed_password):
     return password_hash.verify(plain_password, hashed_password)
 
 async def register(body: UserSchema, db: Session, bg_task: BackgroundTasks):
+    email = body.email.strip().lower()
+
     is_user = db.query(UserModel).filter(UserModel.username == body.username).first()
 
     if is_user :
         raise HTTPException(400, detail="Username already exists..")
     
 
-    is_user = db.query(UserModel).filter(UserModel.email == body.email).first()
+    is_user = db.query(UserModel).filter(UserModel.email == email).first()
     
     if is_user :
         raise HTTPException(400, detail="Email address already exists..")
@@ -44,11 +46,11 @@ async def register(body: UserSchema, db: Session, bg_task: BackgroundTasks):
         email = body.email,
         mobile = body.mobile
     )
-
+    
     db.add(new_user)
     db.commit()
     db.refresh(new_user)
-    
+
     bg_task.add_task(send_email, [new_user.email])
     
     return new_user
