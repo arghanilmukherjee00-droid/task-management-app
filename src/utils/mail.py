@@ -28,4 +28,4 @@ async def send_email(emails: List[str]):
 
     fm = FastMail(conf)
     await fm.send_message(message)
-    print({"message": "email has been sent"})
+
