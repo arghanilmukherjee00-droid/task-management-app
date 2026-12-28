@@ -18,6 +18,7 @@ conf = ConnectionConfig(
 
 
 async def send_email(emails: List[str]):
+
     html = """<p>Hi! Thanks for register. Our team will connect you soon.</p> """
 
     message = MessageSchema(
@@ -28,4 +29,7 @@ async def send_email(emails: List[str]):
 
     fm = FastMail(conf)
     await fm.send_message(message)
+    
+
+    
 
