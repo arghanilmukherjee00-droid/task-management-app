@@ -57,7 +57,7 @@ async def register(body: UserSchema, db: Session, bg_task: BackgroundTasks):
 def login_user(body: LoginSchema, db: Session):
     user = db.query(UserModel).filter(UserModel.username == body.username).first()
 
-    if (not user) or (not verify_password):
+    if (not user) or (not verify_password(body.password, user.hash_password)):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Invalid Username Or Password") 
 
     exp_time = datetime.now(timezone.utc) + timedelta(hours=settings.EXP_TIME)
