@@ -1,0 +1,50 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "main.py",
+      "use": "@vercel/python"
+    },
+    {
+      "src": "frontend/package.json",
+      "use": "@vercel/static-build",
+      "config": {
+        "distDir": "dist"
+      }
+    }
+  ],
+  "routes": [
+    {
+      "src": "/users/(.*)",
+      "dest": "/main.py"
+    },
+    {
+      "src": "/tasks/(.*)",
+      "dest": "/main.py"
+    },
+    {
+      "src": "/health",
+      "dest": "/main.py"
+    },
+    {
+      "src": "/docs",
+      "dest": "/main.py"
+    },
+    {
+      "src": "/openapi.json",
+      "dest": "/main.py"
+    },
+    {
+      "src": "/redoc",
+      "dest": "/main.py"
+    },
+    {
+      "src": "/(.*\\..*)",
+      "dest": "/frontend/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "/frontend/index.html"
+    }
+  ]
+}

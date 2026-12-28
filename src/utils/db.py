@@ -10,10 +10,15 @@ DATABASE_URL = URL.create(
     password=settings.SUPABASE_DB_PASSWORD,
     host=settings.SUPABASE_DB_HOST,
     port=settings.SUPABASE_DB_PORT,
-    database=settings.SUPABASE_DB_NAME
+    database=settings.SUPABASE_DB_NAME,
+    query={"sslmode": "require"},
 )
 
-engine = create_engine(DATABASE_URL)
+engine = create_engine(
+    DATABASE_URL,
+    pool_pre_ping=True,
+    connect_args={"prepare_threshold": None},
+)
 
 LocalSession = sessionmaker(bind=engine)
 
