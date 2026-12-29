@@ -1,10 +1,10 @@
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, field_validator, Field
 import re
 
 class UserSchema(BaseModel):
     name : str
     username : str 
-    password : str 
+    password : str = Field(min_length=6, max_length=128)
     email : EmailStr 
     mobile : str  
 
@@ -27,6 +27,12 @@ class UserSchema(BaseModel):
 
         return cleaned
 
+    @field_validator("password")
+    @classmethod
+    def validate_password(cls, value: str) -> str:
+        if len(value.strip()) < 6:
+            raise ValueError("Password must be at least 6 non-space characters")
+        return value
 
 class UserResponseSchema(BaseModel):
     name : str
